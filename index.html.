@@ -1,0 +1,1349 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TU CURDA EXPRESS 24/7 | Vice City Liquor Delivery</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Anton & Bebas Neue (estilo GTA impactante), Pacifico (neón retro) e Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Inter:wght@300;400;500;600;700;800&family=Pacifico&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        gta: ['Anton', 'sans-serif'],
+                        display: ['Bebas Neue', 'sans-serif'],
+                        script: ['Pacifico', 'cursive'],
+                    },
+                    colors: {
+                        vice: {
+                            bg: '#090412',
+                            card: '#130924',
+                            pink: '#ff2a85',
+                            cyan: '#00f0ff',
+                            orange: '#ff7b00',
+                            purple: '#7000ff',
+                        }
+                    },
+                    boxShadow: {
+                        'neon-pink': '0 0 15px rgba(255, 42, 133, 0.5), 0 0 30px rgba(255, 42, 133, 0.2)',
+                        'neon-cyan': '0 0 15px rgba(0, 240, 255, 0.5), 0 0 30px rgba(0, 240, 255, 0.2)',
+                        'neon-mixed': '0 0 20px rgba(255, 42, 133, 0.35), 0 0 25px rgba(0, 240, 255, 0.25)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Efectos Neón GTA VI / Vice City */
+        .text-glow-pink {
+            text-shadow: 0 0 10px rgba(255, 42, 133, 0.8), 0 0 25px rgba(255, 42, 133, 0.5);
+        }
+        .text-glow-cyan {
+            text-shadow: 0 0 10px rgba(0, 240, 255, 0.8), 0 0 25px rgba(0, 240, 255, 0.5);
+        }
+        .gta-stroke {
+            -webkit-text-stroke: 1.5px #090412;
+            text-shadow: 3px 3px 0px #ff2a85, -1px -1px 0px #00f0ff;
+        }
+        .glass-vice {
+            background: rgba(19, 9, 36, 0.78);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+        }
+        .sunset-gradient {
+            background: radial-gradient(circle at 80% 20%, rgba(255, 123, 0, 0.28) 0%, rgba(255, 42, 133, 0.22) 35%, rgba(112, 0, 255, 0.18) 65%, rgba(9, 4, 18, 1) 100%);
+        }
+        /* Grid retro estilo synthwave / Leonida */
+        .vice-grid {
+            background-image: 
+                linear-gradient(to right, rgba(0, 240, 255, 0.06) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 42, 133, 0.06) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+        /* Vitrina de estudio iluminada para botellas sobre fondo blanco */
+        .studio-showcase {
+            background: radial-gradient(circle at 50% 45%, #ffffff 0%, #f8fafc 68%, #e2e8f0 100%);
+            box-shadow: inset 0 0 22px rgba(0, 240, 255, 0.25), 0 0 20px rgba(16, 185, 129, 0.3);
+        }
+        /* Scrollbar personalizada */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #090412;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #ff2a85, #00f0ff);
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body class="bg-vice-bg text-white font-sans antialiased selection:bg-vice-pink selection:text-white vice-grid overflow-x-hidden">
+
+    <!-- Modal Sutil / Banner de Verificación +18 estilo GTA Wanted -->
+    <div id="ageGateBanner" class="bg-gradient-to-r from-vice-purple via-vice-pink to-vice-orange text-white text-xs py-2 px-4 flex flex-wrap items-center justify-center gap-3 relative z-50 shadow-neon-pink">
+        <div class="flex items-center gap-2 font-bold tracking-wider uppercase">
+            <span class="bg-black/60 px-2 py-0.5 rounded text-vice-cyan border border-vice-cyan/50">+18 ONLY</span>
+            <span>Prohibida la venta a menores de edad • Si tomas, no manejes en Vice City.</span>
+        </div>
+        <button onclick="dismissAgeBanner()" class="bg-black/80 hover:bg-black text-vice-cyan border border-vice-cyan/60 px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider transition-all">
+            Entendido <i class="fa-solid fa-check ml-1"></i>
+        </button>
+    </div>
+
+    <!-- Navbar Neón Fijo -->
+    <header class="sticky top-0 z-40 glass-vice border-b border-vice-pink/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-3">
+            <!-- Logo estilo GTA VI -->
+            <a href="#" class="flex items-center gap-3 group shrink-0">
+                <div class="w-11 h-11 rounded-xl bg-gradient-to-tr from-vice-pink via-vice-orange to-vice-cyan p-[2px] shadow-neon-pink group-hover:scale-105 transition-transform">
+                    <div class="w-full h-full bg-vice-bg rounded-[10px] flex items-center justify-center">
+                        <i class="fa-solid fa-martini-glass-citrus text-vice-cyan text-xl text-glow-cyan"></i>
+                    </div>
+            <!-- Widget Control de Tasa BCV Oficial en Vivo (Desktop) -->
+            <div class="hidden md:flex items-center gap-2.5 bg-vice-card/90 border border-vice-cyan/40 px-3.5 py-2 rounded-2xl shadow-neon-cyan">
+                <div class="flex flex-col">
+                    <div class="flex items-center gap-1.5">
+                        <span id="bcvStatusDotDesktop" class="w-2 h-2 rounded-full bg-vice-cyan animate-ping"></span>
+                        <span class="text-xs font-black uppercase tracking-wider text-vice-cyan">TASA BCV:</span>
+                        <span id="bcvModeBadgeDesktop" class="text-[9px] font-extrabold uppercase px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-400/40">OFICIAL</span>
+                    </div>
+                    <span id="bcvSourceInfoDesktop" class="text-[10px] text-purple-200/75 font-medium leading-tight mt-0.5">BCV Oficial • Cargando...</span>
+                </div>
+
+                <div class="flex items-center gap-1 bg-vice-bg border border-vice-pink/50 rounded-xl px-2.5 py-1">
+                    <span class="text-vice-pink font-extrabold text-xs">Bs.</span>
+                    <input type="number" id="exchangeRateDesktop" value="939.56" step="0.01" min="1"
+                        class="w-20 bg-transparent text-white font-extrabold text-sm focus:outline-none text-right"
+                        aria-label="Tasa BCV en Bolívares">
+                </div>
+
+                <button id="syncBcvBtnDesktop" onclick="syncOfficialBCV(true)" title="Sincronizar con Tasa Oficial BCV"
+                    class="bg-vice-cyan/15 hover:bg-vice-cyan hover:text-vice-bg text-vice-cyan border border-vice-cyan/50 px-2.5 py-1.5 rounded-xl text-[11px] font-black uppercase tracking-wider transition-all flex items-center gap-1 active:scale-95">
+                    <i id="syncIconDesktop" class="fa-solid fa-rotate"></i>
+                    <span id="syncBtnTextDesktop">Sync BCV</span>
+                </button>
+            </div>
+
+            <!-- Botón Carrito / El Botín -->
+            <button onclick="toggleCart(true)" class="relative flex items-center gap-3 bg-gradient-to-r from-vice-pink/20 to-vice-purple/30 hover:from-vice-pink/30 hover:to-vice-cyan/20 border border-vice-pink/60 hover:border-vice-cyan text-white px-4 py-2.5 rounded-2xl transition-all shadow-neon-pink active:scale-95">
+                <div class="relative">
+                    <i class="fa-solid fa-suitcase-rolling text-vice-cyan text-lg text-glow-cyan"></i>
+                </div>
+                <div class="hidden sm:block text-left">
+                    <span class="block text-[10px] uppercase tracking-widest text-vice-pink font-bold leading-none">Tu Botín</span>
+                    <span id="navTotalUsd" class="text-sm font-extrabold text-white">$0.00</span>
+                </div>
+                <span id="cartBadge" class="bg-vice-cyan text-vice-bg text-xs font-black w-6 h-6 rounded-full flex items-center justify-center shadow-neon-cyan">0</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Sección Hero Vice City / GTA 6 -->
+    <section class="relative overflow-hidden border-b border-vice-pink/30 sunset-gradient py-12 sm:py-20">
+        <!-- Sol Tropical Retro de Atardecer -->
+        <div class="hidden sm:block absolute right-10 lg:right-24 top-10 w-72 h-72 rounded-full bg-gradient-to-b from-amber-300 via-vice-orange to-vice-pink opacity-30 blur-md pointer-events-none"></div>
+        
+        <!-- Silueta SVG de Palmeras Tropicales Vice City -->
+        <svg class="absolute bottom-0 right-0 w-72 sm:w-96 h-auto text-[#06020d] opacity-90 pointer-events-none select-none" viewBox="0 0 400 320" fill="currentColor">
+            <!-- Palmera 1 -->
+            <path d="M290 320 C295 240, 275 170, 240 110 L252 108 C288 168, 308 240, 305 320 Z"/>
+            <path d="M245 112 C210 85, 165 95, 140 120 C175 108, 210 105, 242 118 Z"/>
+            <path d="M246 110 C225 65, 185 50, 150 62 C185 65, 215 80, 244 114 Z"/>
+            <path d="M248 109 C265 62, 305 52, 340 68 C305 68, 275 82, 250 113 Z"/>
+            <path d="M250 112 C290 92, 335 105, 360 135 C325 118, 290 112, 252 118 Z"/>
+            <path d="M245 115 C215 125, 190 155, 185 185 C202 158, 222 135, 248 120 Z"/>
+            <!-- Palmera 2 -->
+            <path d="M355 320 C358 260, 348 205, 325 160 L334 158 C358 203, 368 260, 366 320 Z"/>
+            <path d="M328 160 C300 140, 265 148, 245 168 C272 158, 300 155, 326 165 Z"/>
+            <path d="M330 158 C345 122, 378 115, 405 128 C378 128, 352 138, 332 162 Z"/>
+            <path d="M332 161 C362 148, 395 158, 415 180 C388 168, 362 162, 333 166 Z"/>
+        </svg>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="max-w-3xl">
+                <!-- Nivel de Búsqueda WANTED GTA Dinámico -->
+                <div class="inline-flex flex-wrap items-center gap-3 px-4 py-1.5 rounded-full bg-black/70 border border-vice-cyan/50 shadow-neon-cyan mb-6">
+                    <span class="text-xs font-black uppercase tracking-widest text-vice-cyan">WANTED LEVEL:</span>
+                    <div id="wantedStarsContainer" class="flex items-center gap-1 text-xs">
+                        <i class="fa-solid fa-star text-amber-400 drop-shadow-[0_0_6px_rgba(251,191,36,0.9)]"></i>
+                        <i class="fa-solid fa-star text-white/25"></i>
+                        <i class="fa-solid fa-star text-white/25"></i>
+                        <i class="fa-solid fa-star text-white/25"></i>
+                        <i class="fa-solid fa-star text-white/25"></i>
+                    </div>
+                    <span class="text-white/20">|</span>
+                    <span class="text-[11px] font-black text-vice-pink uppercase tracking-wider"><i class="fa-regular fa-clock mr-1"></i>24 HORAS</span>
+                    <span class="text-white/20">|</span>
+                    <span class="text-[11px] font-black text-vice-cyan uppercase tracking-wider">TASA BCV</span>
+                </div>
+
+                <!-- Título Principal Estilo GTA 6 -->
+                <h1 class="font-gta text-5xl sm:text-6xl lg:text-7xl uppercase tracking-wide leading-[0.95] mb-3">
+                    <span class="block text-white gta-stroke">TU CURDA EXPRESS</span>
+                    <span class="font-script text-4xl sm:text-5xl lg:text-6xl text-vice-pink text-glow-pink normal-case block mt-1">
+                        24/7 • Vice City Nights
+                    </span>
+                </h1>
+
+                <p class="font-display text-2xl sm:text-3xl tracking-wider text-vice-cyan text-glow-cyan uppercase mb-5">
+                    24 HORAS ACTIVO • PRECIOS A TASA BCV
+                </p>
+
+                <!-- Breve Descripción de lo que venden -->
+                <p class="text-purple-100/90 text-base sm:text-lg leading-relaxed mb-8 bg-vice-bg/60 backdrop-blur-sm border-l-4 border-vice-pink pl-4 py-2.5 rounded-r-xl">
+                    En <strong class="text-vice-cyan">Tu Curda Express 24/7</strong> tenemos todo el arsenal para prender tu rumba día y noche: 
+                    <span class="text-white font-semibold">cervezas heladas, rones, whiskies, aguardiente y anises, ready to drink, sangrías, cócteles, ginebra y bebidas refrescantes</span> 
+                    con delivery express y pago calculado al momento a <strong class="text-vice-pink">Tasa BCV</strong>.
+                </p>
+
+                <!-- Botones CTA y Insignias 24 Horas / Tasa BCV -->
+                <div class="flex flex-wrap items-center gap-4">
+                    <a href="#catalogo" class="bg-gradient-to-r from-vice-pink via-rose-500 to-vice-orange hover:brightness-110 text-white font-display text-xl tracking-widest uppercase px-8 py-3.5 rounded-2xl shadow-neon-pink transition-all flex items-center gap-2.5 active:scale-95">
+                        <span>Explorar Menú Oficial</span>
+                        <i class="fa-solid fa-bolt text-vice-cyan"></i>
+    <!-- Widget de Tasa BCV Oficial en Vivo para Móvil -->
+    <div class="md:hidden bg-vice-card border-b border-vice-cyan/30 px-4 py-2.5 flex items-center justify-between gap-2 text-xs sticky top-20 z-30 backdrop-blur-md">
+        <div class="flex flex-col min-w-0">
+            <div class="flex items-center gap-1.5">
+                <span id="bcvStatusDotMobile" class="w-2 h-2 rounded-full bg-vice-cyan animate-ping shrink-0"></span>
+                <span class="text-vice-cyan font-black uppercase tracking-wider">TASA BCV:</span>
+                <span id="bcvModeBadgeMobile" class="text-[9px] font-extrabold uppercase px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-400/40">OFICIAL</span>
+            </div>
+            <span id="bcvSourceInfoMobile" class="text-[10px] text-purple-200/75 truncate mt-0.5">BCV Oficial • Cargando...</span>
+        </div>
+
+        <div class="flex items-center gap-1.5 shrink-0">
+            <div class="flex items-center gap-1 bg-vice-bg border border-vice-pink/50 rounded-xl px-2.5 py-1">
+                <span class="text-vice-pink font-black">Bs.</span>
+                <input type="number" id="exchangeRateMobile" value="939.56" step="0.01" min="1"
+                    class="w-20 bg-transparent text-white font-black text-right focus:outline-none">
+            </div>
+            <button id="syncBcvBtnMobile" onclick="syncOfficialBCV(true)" title="Sincronizar Tasa BCV"
+                class="bg-vice-cyan/15 hover:bg-vice-cyan hover:text-vice-bg text-vice-cyan border border-vice-cyan/50 px-2.5 py-1.5 rounded-xl text-[10px] font-black uppercase tracking-wider transition-all flex items-center gap-1 active:scale-95">
+                <i id="syncIconMobile" class="fa-solid fa-rotate"></i>
+                <span id="syncBtnTextMobile">BCV</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Catálogo de Licores -->
+    <main id="catalogo" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+        
+        <!-- Encabezado y Buscador Rápido -->
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+            <div>
+                <span class="text-vice-pink font-script text-xl text-glow-pink block mb-1">Inventario completo 24/7</span>
+                <h2 class="font-gta text-3xl sm:text-4xl uppercase tracking-wider text-white">Menú Oficial Vice City</h2>
+                <p class="text-purple-200/70 text-sm mt-1">Selecciona tus botellas o latas y calcula tu pedido al instante a Tasa BCV.</p>
+            </div>
+
+            <!-- Barra de Búsqueda Rápida -->
+            <div class="relative w-full lg:w-80">
+                <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-vice-cyan text-sm"></i>
+                <input type="text" id="searchInput" placeholder="Buscar bebida (ej. Polar, Cacique, Caroreña)..."
+                    class="w-full glass-vice border border-vice-cyan/40 focus:border-vice-pink rounded-2xl pl-10 pr-10 py-3 text-sm text-white placeholder-purple-300/50 focus:outline-none shadow-neon-cyan transition-all">
+                <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-purple-300 hover:text-vice-pink">
+                    <i class="fa-solid fa-circle-xmark"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Filtros Interactivos por las 9 Categorías -->
+        <div id="categoryFilters" class="flex flex-wrap gap-2 mb-10">
+            <button data-category="todos" class="filter-btn active bg-gradient-to-r from-vice-pink to-vice-purple text-white font-bold px-4 py-2 rounded-xl text-xs uppercase tracking-wider shadow-neon-pink transition-all">
+                🔥 Todos (35)
+            </button>
+            <button data-category="cervezas" class="filter-btn glass-vice hover:border-vice-cyan text-purple-200 border border-vice-pink/30 font-semibold px-3.5 py-2 rounded-xl text-xs uppercase tracking-wider transition-all">
+                🍺 Cervezas
+            </button>
+            <button data-category="aguardiente" class="filter-btn glass-vice hover:border-vice-cyan text-purple-200 border border-vice-pink/30 font-semibold px-3.5 py-2 rounded-xl text-xs uppercase tracking-wider transition-all">
+                🍶 Aguardiente y Anises
+            </button>
+            <button data-category="whiskies" class="filter-btn glass-vice hover:border-vice-cyan text-purple-200 border border-vice-pink/30 font-semibold px-3.5 py-2 rounded-xl text-xs uppercase tracking-wider transition-all">
+                🥃 Whiskies
+            </button>
+            <button data-category="ron" class="filter-btn glass-vice hover:border-vice-cyan text-purple-200 border border-vice-pink/30 font-semibold px-3.5 py-2 rounded-xl text-xs uppercase tracking-wider transition-all">
+                🍾 Ron
+            </button>
+            <button data-category="rtd" class="filter-btn glass-vice hover:border-vice-cyan text-purple-200 border border-vice-pink/30 font-semibold px-3.5 py-2 rounded-xl text-xs uppercase tracking-wider transition-all">
+                ⚡ Ready To Drink
+            </button>
+            <button data-category="sangrias" class="filter-btn glass-vice hover:border-vice-cyan text-purple-200 border border-vice-pink/30 font-semibold px-3.5 py-2 rounded-xl text-xs uppercase tracking-wider transition-all">
+                🍷 Sangrías
+            </button>
+            <button data-category="cocteles" class="filter-btn glass-vice hover:border-vice-cyan text-purple-200 border border-vice-pink/30 font-semibold px-3.5 py-2 rounded-xl text-xs uppercase tracking-wider transition-all">
+                🍹 Cócteles
+            </button>
+            <button data-category="ginebra" class="filter-btn glass-vice hover:border-vice-cyan text-purple-200 border border-vice-pink/30 font-semibold px-3.5 py-2 rounded-xl text-xs uppercase tracking-wider transition-all">
+                🍸 Ginebra
+            </button>
+            <button data-category="otras" class="filter-btn glass-vice hover:border-vice-cyan text-purple-200 border border-vice-pink/30 font-semibold px-3.5 py-2 rounded-xl text-xs uppercase tracking-wider transition-all">
+                🥤 Otras Bebidas
+            </button>
+        </div>
+
+        <!-- Grid de Productos -->
+        <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+            <!-- Tarjetas generadas por JS -->
+        </div>
+    </main>
+
+    <!-- Footer Vice City -->
+    <footer class="bg-[#06020d] border-t border-vice-pink/30 py-12 mt-10 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-8 text-sm relative z-10">
+            <div>
+                <div class="flex items-center gap-2 mb-3">
+                    <span class="font-gta text-2xl tracking-wider text-white gta-stroke">TU CURDA EXPRESS</span>
+                    <span class="font-script text-vice-pink text-lg text-glow-pink">24/7</span>
+                </div>
+                <p class="text-purple-200/70 leading-relaxed">
+                    El delivery de licores más rápido de la ciudad. Botellas 100% originales, hielo cristalino y atención nocturna sin descanso.
+                </p>
+            </div>
+            <div>
+                <h3 class="font-display text-xl tracking-wider text-vice-cyan uppercase mb-3">Zonas de Patrullaje (Delivery)</h3>
+                <ul class="space-y-2 text-purple-200/80">
+                    <li><i class="fa-solid fa-location-crosshairs text-vice-pink mr-2"></i>Altamira, Chacao, Los Palos Grandes</li>
+                    <li><i class="fa-solid fa-location-crosshairs text-vice-pink mr-2"></i>Las Mercedes, El Rosal, Bello Monte</li>
+                    <li><i class="fa-solid fa-location-crosshairs text-vice-pink mr-2"></i>El Hatillo, La Trinidad, Santa Fe</li>
+                </ul>
+            </div>
+            <div>
+                <h3 class="font-display text-xl tracking-wider text-vice-cyan uppercase mb-3">Métodos de Pago Aceptados</h3>
+                <div class="flex flex-wrap gap-2">
+                    <span class="bg-vice-card border border-vice-cyan/40 px-3 py-1.5 rounded-xl text-xs font-bold text-vice-cyan">Pago Móvil</span>
+                    <span class="bg-vice-card border border-vice-pink/40 px-3 py-1.5 rounded-xl text-xs font-bold text-vice-pink">Zelle</span>
+                    <span class="bg-vice-card border border-amber-400/40 px-3 py-1.5 rounded-xl text-xs font-bold text-amber-300">Efectivo USD</span>
+                    <span class="bg-vice-card border border-purple-400/40 px-3 py-1.5 rounded-xl text-xs font-bold text-purple-300">Binance Pay</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Notificación Toast Neón -->
+    <div id="toastNotification" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 glass-vice border border-vice-cyan text-white px-5 py-3 rounded-2xl shadow-neon-cyan flex items-center gap-3 transition-all duration-300 opacity-0 pointer-events-none translate-y-4">
+        <i class="fa-solid fa-star text-amber-400 animate-spin"></i>
+        <span id="toastMessage" class="text-sm font-bold tracking-wide">¡Agregado al botín!</span>
+    </div>
+
+    <!-- Overlay y Drawer Lateral del Carrito ("Tu Botín") -->
+    <div id="cartOverlay" onclick="toggleCart(false)" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden transition-opacity"></div>
+
+    <aside id="cartDrawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-vice-bg border-l border-vice-pink/50 z-50 transform translate-x-full transition-transform duration-300 flex flex-col shadow-2xl">
+        <!-- Cabecera del Drawer -->
+        <div class="p-5 border-b border-vice-pink/30 flex items-center justify-between bg-gradient-to-r from-vice-card to-vice-bg">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-vice-pink/20 border border-vice-pink flex items-center justify-center text-vice-pink shadow-neon-pink">
+                    <i class="fa-solid fa-suitcase-rolling text-lg"></i>
+                </div>
+                <div>
+                    <h2 class="font-gta text-2xl tracking-wider uppercase text-white leading-none">TU BOTÍN</h2>
+                    <span class="text-[11px] text-vice-cyan font-semibold uppercase tracking-widest">Pedido Express 24/7</span>
+                </div>
+            </div>
+            <button onclick="toggleCart(false)" class="w-9 h-9 rounded-xl bg-vice-card hover:bg-vice-pink/20 border border-white/10 text-purple-200 hover:text-white flex items-center justify-center transition-colors">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+        </div>
+
+        <!-- Lista de Productos en el Carrito -->
+        <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-5 space-y-3.5">
+            <!-- Items dinámicos -->
+        </div>
+
+        <!-- Formulario de Entrega, Pago y Checkout WhatsApp -->
+        <div class="p-5 border-t border-vice-pink/30 bg-vice-card/95 space-y-3">
+            <!-- Indicador de Tasa aplicada -->
+            <div class="flex items-center justify-between text-xs bg-vice-bg px-3.5 py-2 rounded-xl border border-vice-cyan/30">
+                <div class="flex flex-col">
+                    <span class="text-purple-200/80 font-medium">Tasa BCV aplicada:</span>
+                    <span id="cartRateMeta" class="text-[10px] text-emerald-400 font-semibold">BCV Oficial</span>
+                </div>
+                <span id="cartRateDisplay" class="text-vice-cyan font-extrabold">Bs. 939.56 / $1</span>
+            </div>
+
+            <!-- Zona de Delivery y Método de Pago -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div>
+                    <label for="deliveryZone" class="block text-[11px] font-bold uppercase tracking-wider text-vice-pink mb-1">
+                        <i class="fa-solid fa-location-dot mr-1"></i>Zona de Delivery
+                    </label>
+                    <select id="deliveryZone" class="w-full bg-vice-bg border border-vice-pink/40 rounded-xl px-3 py-2 text-xs text-white font-medium focus:outline-none focus:border-vice-cyan">
+                        <option value="Altamira / Los Palos Grandes">Altamira / Palos Grandes</option>
+                        <option value="Las Mercedes / El Rosal">Las Mercedes / El Rosal</option>
+                        <option value="Chacao / Bello Campo">Chacao / Bello Campo</option>
+                        <option value="El Hatillo / La Lagunita">El Hatillo / La Lagunita</option>
+                        <option value="La Trinidad / Santa Fe">La Trinidad / Santa Fe</option>
+                        <option value="Otra zona de Caracas">Otra zona de Caracas</option>
+                        <option value="Pick-Up (Retiro en tienda)">Pick-Up (Retiro en tienda)</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="paymentMethod" class="block text-[11px] font-bold uppercase tracking-wider text-vice-cyan mb-1">
+                        <i class="fa-solid fa-wallet mr-1"></i>Método de Pago
+                    </label>
+                    <select id="paymentMethod" class="w-full bg-vice-bg border border-vice-cyan/40 rounded-xl px-3 py-2 text-xs text-white font-medium focus:outline-none focus:border-vice-pink">
+                        <option value="Pago Móvil (Tasa BCV)">Pago Móvil (Tasa BCV)</option>
+                        <option value="Zelle ($)">Zelle ($)</option>
+                        <option value="Efectivo USD ($)">Efectivo USD ($)</option>
+                        <option value="Binance Pay (USDT)">Binance Pay (USDT)</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Campo de Dirección / Punto de Referencia -->
+            <div>
+                <label for="deliveryAddress" class="block text-[11px] font-bold uppercase tracking-wider text-purple-200/80 mb-1">
+                    <i class="fa-solid fa-map-pin text-vice-pink mr-1"></i>Dirección exacta / Referencia
+                </label>
+                <input type="text" id="deliveryAddress" placeholder="Ej. Av. Principal, Edif. Torre Neón, Piso 4..."
+                    class="w-full bg-vice-bg border border-white/15 focus:border-vice-cyan rounded-xl px-3 py-2 text-xs text-white placeholder-purple-300/40 focus:outline-none">
+            </div>
+
+            <!-- Totales en USD y Bolívares -->
+            <div class="bg-vice-bg/90 border border-white/10 rounded-2xl p-3 space-y-1">
+                <div class="flex justify-between items-center text-base font-extrabold text-white">
+                    <span class="uppercase tracking-wider text-xs text-purple-200">Total a Pagar (USD):</span>
+                    <span id="cartTotalUsd" class="text-xl text-vice-cyan text-glow-cyan">$0.00</span>
+                </div>
+                <div class="flex justify-between items-center text-sm font-bold">
+                    <span class="uppercase tracking-wider text-[11px] text-purple-200/70">Total Tasa BCV (Bs.):</span>
+                    <span id="cartTotalBs" class="text-vice-pink font-extrabold">Bs. 0,00</span>
+                </div>
+            </div>
+
+            <!-- Botón Finalizar por WhatsApp -->
+            <button id="whatsappCheckoutBtn" onclick="checkoutWhatsApp()" disabled
+                class="w-full bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 disabled:from-stone-800 disabled:to-stone-800 disabled:text-stone-500 disabled:cursor-not-allowed text-vice-bg font-gta text-lg tracking-wider uppercase py-3.5 px-4 rounded-2xl shadow-[0_0_20px_rgba(16,185,129,0.4)] transition-all flex items-center justify-center gap-2.5 active:scale-95">
+                <i class="fa-brands fa-whatsapp text-2xl"></i>
+                <span>PEDIR POR WHATSAPP</span>
+            </button>
+        </div>
+    </aside>
+
+    <script>
+        // ==========================================
+        // 1. INVENTARIO OFICIAL - TU CURDA EXPRESS 24/7
+        // ==========================================
+        const categoryLabels = {
+            cervezas: "Cervezas",
+            aguardiente: "Aguardiente y Anises",
+            whiskies: "Whiskies",
+            ron: "Ron",
+            rtd: "Ready To Drink",
+            sangrias: "Sangrías",
+            cocteles: "Cócteles",
+            ginebra: "Ginebra",
+            otras: "Otras Bebidas"
+        };
+
+        const products = [
+            // 1. CERVEZAS
+            { id: 1, name: "Cerveza Aguila Lata", category: "cervezas", description: "Cerveza rubia refrescante en presentación lata bien fría.", price: 2.00, emoji: "🍺", glow: "from-amber-400/30 via-vice-pink/20 to-vice-card" },
+            { id: 2, name: "Budweiser", category: "cervezas", description: "King of Beers, lager americana suave y helada lista para destapar.", price: 2.00, emoji: "🍺", glow: "from-red-500/30 via-vice-pink/20 to-vice-card" },
+            { id: 3, name: "Polar Pilsen 355ml", category: "cervezas", description: "La clásica de Venezuela en lata 355ml a temperatura bajo cero.", price: 1.50, emoji: "🍻", glow: "from-yellow-400/30 via-vice-orange/20 to-vice-card" },
+            { id: 4, name: "Light Lata 355ml", category: "cervezas", description: "Polar Light 355ml súper ligera y refrescante para seguir de largo.", price: 1.50, emoji: "🍺", glow: "from-sky-400/30 via-vice-cyan/20 to-vice-card" },
+            { id: 5, name: "Cerveza Zulia Lata", category: "cervezas", description: "Sabor legendario venezolano en lata bien fría.", price: 1.50, emoji: "🍻", glow: "from-vice-cyan/30 via-blue-600/20 to-vice-card" },
+            { id: 6, name: "Heineken", category: "cervezas", description: "Cerveza premium holandesa 100% malta, helada al punto.", price: 2.00, emoji: "🍺", glow: "from-emerald-500/30 via-vice-cyan/20 to-vice-card" },
+
+            // 2. AGUARDIENTE Y ANISES
+            { id: 7, name: "Antioqueño", category: "aguardiente", description: "Aguardiente Antioqueño clásico con notas de anís, ideal para shots.", price: 7.00, emoji: "🍶", glow: "from-blue-500/30 via-vice-cyan/20 to-vice-card" },
+            { id: 8, name: "Anís Cartujo", category: "aguardiente", description: "El clásico licor dulce de anís venezolano para ligar con limón o solo.", price: 8.00, emoji: "🍶", glow: "from-red-500/30 via-amber-500/20 to-vice-card" },
+
+            // 3. WHISKIES
+            { id: 9, name: "Grant's", category: "whiskies", description: "Blended Scotch Whisky escocés suave, equilibrado y versátil.", price: 20.00, emoji: "🥃", glow: "from-amber-600/30 via-vice-orange/20 to-vice-card" },
+            { id: 10, name: "Buchanan's", category: "whiskies", description: "Buchanan's DeLuxe Blended Scotch Whisky Aged 12 Years (40%), suave y afrutado, el favorito de los VIP.", price: 45.00, emoji: "🥃", studioImg: "buchannans.avif", isBuchanans: true, glow: "from-emerald-600/30 via-amber-400/20 to-vice-card" },
+            { id: 11, name: "Old Par", category: "whiskies", description: "Grand Old Parr 12 años, sabor intenso y cuerpo inconfundible.", price: 40.00, emoji: "🥃", glow: "from-amber-500/35 via-vice-pink/20 to-vice-card" },
+
+            // 4. RON
+            { id: 12, name: "Cinco Estrellas", category: "ron", description: "Ron venezolano tradicional, excelente relación calidad-precio.", price: 6.00, emoji: "🍾", glow: "from-orange-500/30 via-vice-pink/20 to-vice-card" },
+            { id: 13, name: "Ron Cacique", category: "ron", description: "El ron más emblemático de Venezuela para cualquier ocasión.", price: 10.50, emoji: "🍾", glow: "from-amber-500/35 via-red-500/20 to-vice-card" },
+            { id: 14, name: "Carta Roja", category: "ron", description: "Ron ligero y aromático, ideal para combinar con refresco y limón.", price: 6.50, emoji: "🍾", glow: "from-rose-600/35 via-vice-pink/20 to-vice-card" },
+            { id: 15, name: "Ron Linaje", category: "ron", description: "Santa Teresa Linaje, ron añejo extra suave con notas de madera y vainilla.", price: 20.00, emoji: "🥃", glow: "from-amber-400/35 via-vice-purple/30 to-vice-card" },
+            { id: 16, name: "Gran Reserva", category: "ron", description: "Santa Teresa Gran Reserva, mezcla de rones añejados hasta por 5 años.", price: 11.50, emoji: "🍾", glow: "from-yellow-500/30 via-vice-orange/20 to-vice-card" },
+
+            // 5. READY TO DRINK
+            { id: 17, name: "Bajo 0", category: "rtd", description: "Bebida lista para tomar, refrescante y con el toque justo de alcohol.", price: 7.50, emoji: "⚡", glow: "from-vice-cyan/35 via-yellow-400/20 to-vice-card" },
+            { id: 18, name: "Bajo 0 Ice", category: "rtd", description: "Lata individual Bajo 0 Ice bien fría con toque cítrico.", price: 2.00, emoji: "❄️", glow: "from-blue-500/35 via-vice-cyan/20 to-vice-card" },
+            { id: 19, name: "Breeze Ice", category: "rtd", description: "Bebida refrescante sabor cítrico/frutal lista para disfrutar helada.", price: 4.50, emoji: "🧊", glow: "from-teal-400/35 via-vice-cyan/20 to-vice-card" },
+            { id: 20, name: "Smirnoff Lata 250ml", category: "rtd", description: "Smirnoff Ice en lata 250ml con el clásico sabor a limón.", price: 4.00, emoji: "🍸", glow: "from-rose-500/35 via-vice-pink/20 to-vice-card" },
+
+            // 6. SANGRÍAS
+            { id: 21, name: "La Que Manda", category: "sangrias", description: "Sangría frutal dulce y intensa, perfecta para compartir bien fría.", price: 5.00, emoji: "🍷", glow: "from-purple-600/40 via-vice-pink/25 to-vice-card" },
+            { id: 22, name: "Mal Portada", category: "sangrias", description: "Sangría con notas cítricas y toque atrevido para la noche.", price: 5.00, emoji: "🍷", glow: "from-pink-600/40 via-rose-500/25 to-vice-card" },
+            { id: 23, name: "Caroreña 1Lt", category: "sangrias", description: "Botella de 1 litro de la sangría favorita de Venezuela.", price: 9.00, emoji: "🍷", glow: "from-red-600/40 via-vice-purple/25 to-vice-card" },
+            { id: 24, name: "Caroreña 250ml", category: "sangrias", description: "Presentación personal 250ml lista para tomar fría.", price: 2.00, emoji: "🍷", glow: "from-rose-500/35 via-vice-pink/20 to-vice-card" },
+
+            // 7. CÓCTELES
+            { id: 25, name: "Naiguatá", category: "cocteles", description: "Cóctel tropical listo para servir con mucho hielo.", price: 8.00, emoji: "🍹", glow: "from-orange-500/35 via-vice-pink/25 to-vice-card" },
+            { id: 26, name: "Piña Colada", category: "cocteles", description: "Cremosa combinación tropical de piña y coco.", price: 3.00, emoji: "🍍", glow: "from-yellow-400/35 via-vice-cyan/20 to-vice-card" },
+
+            // 8. GINEBRA
+            { id: 27, name: "Gordon", category: "ginebra", description: "Gordon's London Dry Gin, clásica y aromática para Gin & Tonic.", price: 13.00, emoji: "🍸", glow: "from-emerald-400/35 via-vice-cyan/20 to-vice-card" },
+
+            // 9. OTRAS BEBIDAS
+            { id: 28, name: "Soda Sparkling", category: "otras", description: "Agua gasificada refrescante ideal como mezclador.", price: 1.50, emoji: "🫧", glow: "from-emerald-400/30 via-vice-cyan/20 to-vice-card" },
+            { id: 29, name: "Gatorade", category: "otras", description: "Bebida hidratante bien fría para recargar energías.", price: 2.00, emoji: "⚡", glow: "from-orange-500/30 via-amber-400/20 to-vice-card" },
+            { id: 30, name: "Refresco 1Lt", category: "otras", description: "Refresco de 1 litro para acompañar tus tragos y combos.", price: 1.00, emoji: "🥤", glow: "from-red-500/30 via-vice-pink/20 to-vice-card" },
+            { id: 31, name: "Arizona", category: "otras", description: "Té helado AriZona en lata grande, dulce y refrescante.", price: 3.50, emoji: "🍵", glow: "from-teal-400/35 via-emerald-500/20 to-vice-card" },
+            { id: 32, name: "Electrolito", category: "otras", description: "Suero hidratante ideal para mantenerte activo toda la noche.", price: 4.50, emoji: "💧", glow: "from-pink-500/35 via-vice-cyan/20 to-vice-card" },
+            { id: 33, name: "Yukery 1.5Lt", category: "otras", description: "Jugo Yukery de 1.5 litros para preparar tus cócteles favoritos.", price: 5.50, emoji: "🧃", glow: "from-amber-400/35 via-orange-500/20 to-vice-card" },
+            { id: 34, name: "Monster", category: "otras", description: "Bebida energizante Monster Energy helada.", price: 4.50, emoji: "🔋", glow: "from-lime-400/35 via-emerald-600/20 to-vice-card" },
+            { id: 35, name: "Red Bull", category: "otras", description: "Bebida energizante Red Bull 250ml bien fría.", price: 4.00, emoji: "🐂", glow: "from-blue-500/35 via-vice-cyan/20 to-vice-card" }
+        ];
+
+        // ==========================================
+        // 2. ESTADO DE LA APLICACIÓN & PERSISTENCIA
+        // ==========================================
+        const DEFAULT_OFFICIAL_BCV = 939.56;
+        const STORAGE_KEY_BCV = 'curda_bcv_data';
+        const STORAGE_KEY_IMAGES = 'tu_curda_custom_images_v1';
+        const WHATSAPP_NUMBER = "584120000000"; // Reemplazar con tu número real de WhatsApp
+
+        let cart = [];
+        let currentCategory = 'todos';
+        let searchQuery = '';
+        let exchangeRate = DEFAULT_OFFICIAL_BCV;
+        let isManualRate = false;
+        let bcvStatusText = 'BCV Oficial (Referencia vigente)';
+        let lastCheckedDateStr = getTodayDateKey();
+        let hoveredProductId = null;
+        let customImages = {};
+
+        // ==========================================
+        // 3. INICIALIZACIÓN & MOTOR TASA OFICIAL BCV
+        // ==========================================
+        document.addEventListener('DOMContentLoaded', () => {
+            loadSavedImages();
+            initBCVEngine();
+            renderProducts();
+            updateCartUI();
+            setupFilters();
+            setupExchangeRateInputs();
+            setupSearchInput();
+            setupClipboardPaste();
+        });
+
+        function dismissAgeBanner() {
+            const banner = document.getElementById('ageGateBanner');
+            if (banner) banner.style.display = 'none';
+        }
+
+        // Fecha local YYYY-MM-DD para detección de cambio de día
+        function getTodayDateKey() {
+            const now = new Date();
+            const y = now.getFullYear();
+            const m = String(now.getMonth() + 1).padStart(2, '0');
+            const d = String(now.getDate()).padStart(2, '0');
+            return `${y}-${m}-${d}`;
+        }
+
+        function formatTime12h(dateObj = new Date()) {
+            return dateObj.toLocaleTimeString('es-VE', {
+                hour: 'numeric',
+                minute: '2-digit',
+                hour12: true
+            });
+        }
+
+        // Fetch con AbortController y timeout de 4 segundos
+        async function fetchWithTimeout(url, timeoutMs = 4000) {
+            const controller = new AbortController();
+            const timerId = setTimeout(() => controller.abort(), timeoutMs);
+            try {
+                const response = await fetch(url, {
+                    signal: controller.signal,
+                    cache: 'no-store'
+                });
+                if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                return await response.json();
+            } finally {
+                clearTimeout(timerId);
+            }
+        }
+
+        // Cascada multi-fuente de 4 niveles para la Tasa Oficial BCV
+        async function fetchOfficialBCVFromCascade() {
+            // Fuente 1: DolarAPI Venezuela (Oficial BCV)
+            try {
+                const data1 = await fetchWithTimeout('https://ve.dolarapi.com/v1/dolares/oficial', 4000);
+                const val1 = parseFloat(data1?.promedio || data1?.venta || data1?.compra);
+                if (!isNaN(val1) && val1 > 10) {
+                    return { rate: Number(val1.toFixed(2)), source: 'BCV Oficial (DolarAPI)' };
+                }
+            } catch (_) { /* Continuar a Fuente 2 */ }
+
+            // Fuente 2: PyDolarVE (Monitor BCV)
+            try {
+                const data2 = await fetchWithTimeout('https://pydolarve.org/api/v1/dollar?page=bcv', 4000);
+                const val2 = parseFloat(data2?.monitors?.usd?.price);
+                if (!isNaN(val2) && val2 > 10) {
+                    return { rate: Number(val2.toFixed(2)), source: 'BCV Oficial (PyDolarVE)' };
+                }
+            } catch (_) { /* Continuar a Fuente 3 */ }
+
+            // Fuente 3: Open Exchange Rates (VES oficial)
+            try {
+                const data3 = await fetchWithTimeout('https://open.er-api.com/v6/latest/USD', 4000);
+                const val3 = parseFloat(data3?.rates?.VES);
+                if (!isNaN(val3) && val3 > 10) {
+                    return { rate: Number(val3.toFixed(2)), source: 'BCV Oficial (ER-API)' };
+                }
+            } catch (_) { /* Continuar a Fuente 4 */ }
+
+            // Fuente 4: Scraping directo portal oficial BCV vía AllOrigins proxy CORS
+            try {
+                const proxyUrl = `https://api.allorigins.win/get?url=${encodeURIComponent('https://www.bcv.org.ve/')}`;
+                const data4 = await fetchWithTimeout(proxyUrl, 4000);
+                if (data4 && typeof data4.contents === 'string') {
+                    const parser = new DOMParser();
+                    const doc = parser.parseFromString(data4.contents, 'text/html');
+                    const strongEl = doc.querySelector('#dolar strong');
+                    if (strongEl && strongEl.textContent) {
+                        const normalized = strongEl.textContent.trim().replace(/\./g, '').replace(',', '.');
+                        const val4 = parseFloat(normalized);
+                        if (!isNaN(val4) && val4 > 10) {
+                            return { rate: Number(val4.toFixed(2)), source: 'Portal Oficial BCV' };
+                        }
+                    }
+                }
+            } catch (_) { /* Todas las fuentes externas fallaron */ }
+
+            return null;
+        }
+
+        function setSyncingUI(isSyncing) {
+            const desktopInfo = document.getElementById('bcvSourceInfoDesktop');
+            const mobileInfo = document.getElementById('bcvSourceInfoMobile');
+            const iconD = document.getElementById('syncIconDesktop');
+            const iconM = document.getElementById('syncIconMobile');
+
+            if (isSyncing) {
+                if (desktopInfo) desktopInfo.textContent = 'Sincronizando BCV...';
+                if (mobileInfo) mobileInfo.textContent = 'Sincronizando BCV...';
+                if (iconD) iconD.classList.add('animate-spin');
+                if (iconM) iconM.classList.add('animate-spin');
+            } else {
+                if (iconD) iconD.classList.remove('animate-spin');
+                if (iconM) iconM.classList.remove('animate-spin');
+            }
+        }
+
+        function updateBCVWidgetUI() {
+            const desktopInput = document.getElementById('exchangeRateDesktop');
+            const mobileInput = document.getElementById('exchangeRateMobile');
+            const badgeD = document.getElementById('bcvModeBadgeDesktop');
+            const badgeM = document.getElementById('bcvModeBadgeMobile');
+            const infoD = document.getElementById('bcvSourceInfoDesktop');
+            const infoM = document.getElementById('bcvSourceInfoMobile');
+            const btnTextD = document.getElementById('syncBtnTextDesktop');
+            const btnTextM = document.getElementById('syncBtnTextMobile');
+            const btnD = document.getElementById('syncBcvBtnDesktop');
+            const btnM = document.getElementById('syncBcvBtnMobile');
+            const dotD = document.getElementById('bcvStatusDotDesktop');
+            const dotM = document.getElementById('bcvStatusDotMobile');
+            const cartMeta = document.getElementById('cartRateMeta');
+
+            if (desktopInput && document.activeElement !== desktopInput) {
+                desktopInput.value = exchangeRate.toFixed(2);
+            }
+            if (mobileInput && document.activeElement !== mobileInput) {
+                mobileInput.value = exchangeRate.toFixed(2);
+            }
+
+            if (isManualRate) {
+                if (badgeD) {
+                    badgeD.textContent = 'MODO MANUAL';
+                    badgeD.className = 'text-[9px] font-extrabold uppercase px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-400/50';
+                }
+                if (badgeM) {
+                    badgeM.textContent = 'MANUAL';
+                    badgeM.className = 'text-[9px] font-extrabold uppercase px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-400/50';
+                }
+                if (infoD) infoD.textContent = 'Tasa ajustada manualmente';
+                if (infoM) infoM.textContent = 'Ajuste manual activo';
+                if (btnTextD) btnTextD.textContent = 'Volver a Oficial BCV';
+                if (btnTextM) btnTextM.textContent = 'Oficial BCV';
+                if (btnD) btnD.className = 'bg-amber-500 hover:bg-amber-400 text-vice-bg border border-amber-300 px-2.5 py-1.5 rounded-xl text-[10px] font-black uppercase tracking-wider transition-all flex items-center gap-1 shadow-[0_0_12px_rgba(245,158,11,0.5)] active:scale-95';
+                if (btnM) btnM.className = 'bg-amber-500 hover:bg-amber-400 text-vice-bg border border-amber-300 px-2 py-1.5 rounded-xl text-[10px] font-black uppercase tracking-wider transition-all flex items-center gap-1 active:scale-95';
+                if (dotD) dotD.className = 'w-2 h-2 rounded-full bg-amber-400';
+                if (dotM) dotM.className = 'w-2 h-2 rounded-full bg-amber-400 shrink-0';
+                if (cartMeta) {
+                    cartMeta.textContent = 'Modo Manual';
+                    cartMeta.className = 'text-[10px] text-amber-400 font-semibold';
+                }
+            } else {
+                if (badgeD) {
+                    badgeD.textContent = 'OFICIAL';
+                    badgeD.className = 'text-[9px] font-extrabold uppercase px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-400/40';
+                }
+                if (badgeM) {
+                    badgeM.textContent = 'OFICIAL';
+                    badgeM.className = 'text-[9px] font-extrabold uppercase px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-400/40';
+                }
+                if (infoD) infoD.textContent = bcvStatusText;
+                if (infoM) infoM.textContent = bcvStatusText;
+                if (btnTextD) btnTextD.textContent = 'Sync BCV';
+                if (btnTextM) btnTextM.textContent = 'BCV';
+                if (btnD) btnD.className = 'bg-vice-cyan/15 hover:bg-vice-cyan hover:text-vice-bg text-vice-cyan border border-vice-cyan/50 px-2.5 py-1.5 rounded-xl text-[11px] font-black uppercase tracking-wider transition-all flex items-center gap-1 active:scale-95';
+                if (btnM) btnM.className = 'bg-vice-cyan/15 hover:bg-vice-cyan hover:text-vice-bg text-vice-cyan border border-vice-cyan/50 px-2.5 py-1.5 rounded-xl text-[10px] font-black uppercase tracking-wider transition-all flex items-center gap-1 active:scale-95';
+                if (dotD) dotD.className = 'w-2 h-2 rounded-full bg-vice-cyan animate-ping';
+                if (dotM) dotM.className = 'w-2 h-2 rounded-full bg-vice-cyan animate-ping shrink-0';
+                if (cartMeta) {
+                    cartMeta.textContent = bcvStatusText;
+                    cartMeta.className = 'text-[10px] text-emerald-400 font-semibold';
+                }
+            }
+        }
+
+        function saveBCVToStorage(rate, dateKey, sourceLabel) {
+            try {
+                localStorage.setItem(STORAGE_KEY_BCV, JSON.stringify({
+                    rate: Number(rate.toFixed(2)),
+                    date: dateKey,
+                    source: sourceLabel,
+                    updatedAt: Date.now()
+                }));
+            } catch (_) { /* Ignorar si storage está restringido */ }
+        }
+
+        function loadBCVFromStorage() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY_BCV);
+                if (!raw) return null;
+                const parsed = JSON.parse(raw);
+                if (parsed && typeof parsed.rate === 'number' && parsed.rate > 10) {
+                    return parsed;
+                }
+            } catch (_) { /* Ignorar */ }
+            return null;
+        }
+
+        async function syncOfficialBCV(showUserToast = false) {
+            isManualRate = false;
+            setSyncingUI(true);
+
+            const todayKey = getTodayDateKey();
+            const result = await fetchOfficialBCVFromCascade();
+
+            if (result && result.rate) {
+                exchangeRate = result.rate;
+                bcvStatusText = `BCV Oficial • Hoy ${formatTime12h()}`;
+                saveBCVToStorage(exchangeRate, todayKey, result.source);
+                if (showUserToast) {
+                    showToast(`Tasa BCV sincronizada: Bs. ${exchangeRate.toFixed(2)}`);
+                }
+            } else {
+                // Respaldo silencioso: última tasa oficial guardada en localStorage o referencia vigente 939.56
+                const cached = loadBCVFromStorage();
+                if (cached) {
+                    exchangeRate = cached.rate;
+                    bcvStatusText = cached.date === todayKey
+                        ? `BCV Oficial • Hoy (${cached.date})`
+                        : `BCV Oficial (Guardada ${cached.date})`;
+                } else {
+                    exchangeRate = DEFAULT_OFFICIAL_BCV;
+                    bcvStatusText = 'BCV Oficial (Referencia vigente)';
+                }
+                if (showUserToast) {
+                    showToast(`Tasa BCV Oficial aplicada: Bs. ${exchangeRate.toFixed(2)}`);
+                }
+            }
+
+            setSyncingUI(false);
+            updateBCVWidgetUI();
+            renderProducts();
+            updateCartUI();
+        }
+
+        function initBCVEngine() {
+            // Cargar inmediatamente respaldo guardado o valor oficial vigente para evitar parpadeos
+            const cached = loadBCVFromStorage();
+            if (cached) {
+                exchangeRate = cached.rate;
+                bcvStatusText = 'BCV Oficial (Referencia vigente)';
+            } else {
+                exchangeRate = DEFAULT_OFFICIAL_BCV;
+                bcvStatusText = 'BCV Oficial (Referencia vigente)';
+            }
+            updateBCVWidgetUI();
+
+            // Disparar sincronización en vivo con la cascada multi-fuente
+            syncOfficialBCV(false);
+
+            // Verificación periódica cada 15 minutos y detección de cambio de día (medianoche)
+            setInterval(() => {
+                const currentDay = getTodayDateKey();
+                if (currentDay !== lastCheckedDateStr) {
+                    lastCheckedDateStr = currentDay;
+                    syncOfficialBCV(false);
+                } else if (!isManualRate) {
+                    syncOfficialBCV(false);
+                }
+            }, 15 * 60 * 1000);
+        }
+
+        // Cargar imágenes guardadas previamente en localStorage
+        function loadSavedImages() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY_IMAGES);
+                if (raw) {
+                    customImages = JSON.parse(raw);
+                }
+            } catch (e) {
+                console.warn('No se pudieron cargar imágenes guardadas:', e);
+                customImages = {};
+            }
+        }
+
+        // Guardar imagen personalizada en localStorage
+        function saveCustomImage(productId, dataUrl) {
+            try {
+                customImages[productId] = dataUrl;
+                localStorage.setItem(STORAGE_KEY_IMAGES, JSON.stringify(customImages));
+                renderProducts();
+                updateCartUI();
+                const prod = products.find(p => p.id === productId);
+                showToast(`Foto actualizada para ${prod ? prod.name : 'el producto'}`);
+            } catch (e) {
+                showToast('Imagen muy pesada para guardar en memoria local');
+            }
+        }
+
+        // Comprimir y redimensionar imagen antes de guardar en localStorage
+        function processImageFile(file, productId) {
+            if (!file || !file.type.startsWith('image/')) {
+                showToast('Selecciona o pega un archivo de imagen válido');
+                return;
+            }
+            const reader = new FileReader();
+            reader.onload = (event) => {
+                const img = new Image();
+                img.onload = () => {
+                    const canvas = document.createElement('canvas');
+                    const maxDim = 480;
+                    let w = img.width;
+                    let h = img.height;
+                    if (w > maxDim || h > maxDim) {
+                        if (w > h) {
+                            h = Math.round((h * maxDim) / w);
+                            w = maxDim;
+                        } else {
+                            w = Math.round((w * maxDim) / h);
+                            h = maxDim;
+                        }
+                    }
+                    canvas.width = w;
+                    canvas.height = h;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, w, h);
+                    const compressedDataUrl = canvas.toDataURL('image/webp', 0.85);
+                    saveCustomImage(productId, compressedDataUrl);
+                };
+                img.src = event.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // Subir imagen mediante botón 📷 Foto
+        function handleFileUpload(event, productId) {
+            const file = event.target.files && event.target.files[0];
+            if (file) {
+                processImageFile(file, productId);
+            }
+        }
+
+        // Pegar imagen con Ctrl+V / Cmd+V sobre la tarjeta activa
+        function setupClipboardPaste() {
+            document.addEventListener('paste', (e) => {
+                if (!hoveredProductId) return;
+                const items = e.clipboardData && e.clipboardData.items;
+                if (!items) return;
+                for (let i = 0; i < items.length; i++) {
+                    if (items[i].type.indexOf('image') !== -1) {
+                        const file = items[i].getAsFile();
+                        if (file) {
+                            e.preventDefault();
+                            processImageFile(file, hoveredProductId);
+                        }
+                        break;
+                    }
+                }
+            });
+        }
+
+        // Arrastrar y soltar (Drag & Drop) sobre cualquier tarjeta
+        function handleDragOver(e) {
+            e.preventDefault();
+            e.currentTarget.classList.add('ring-2', 'ring-vice-cyan');
+        }
+
+        function handleDragLeave(e) {
+            e.currentTarget.classList.remove('ring-2', 'ring-vice-cyan');
+        }
+
+        function handleDrop(e, productId) {
+            e.preventDefault();
+            e.currentTarget.classList.remove('ring-2', 'ring-vice-cyan');
+            const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+            if (file) {
+                processImageFile(file, productId);
+            }
+        }
+
+        // Ilustración vectorial de estudio de Buchanan's DeLuxe 12 Years (fallback nítido)
+        function getBuchanansStudioSVG(small = false) {
+            const sizeClass = small ? "h-10 w-auto" : "h-36 w-auto";
+            return `
+                <svg viewBox="0 0 180 240" class="${sizeClass} drop-shadow-[0_10px_14px_rgba(0,0,0,0.35)] group-hover:scale-105 transition-transform duration-300" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="buchGlass" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" stop-color="#143612"/>
+                            <stop offset="28%" stop-color="#2c6623"/>
+                            <stop offset="55%" stop-color="#1e4d18"/>
+                            <stop offset="85%" stop-color="#337328"/>
+                            <stop offset="100%" stop-color="#0f290d"/>
+                        </linearGradient>
+                        <linearGradient id="buchCap" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" stop-color="#5c1a22"/>
+                            <stop offset="35%" stop-color="#9e3b47"/>
+                            <stop offset="70%" stop-color="#7a2631"/>
+                            <stop offset="100%" stop-color="#4a1219"/>
+                        </linearGradient>
+                        <linearGradient id="buchLabel" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" stop-color="#fbf7ea"/>
+                            <stop offset="100%" stop-color="#ede3c8"/>
+                        </linearGradient>
+                    </defs>
+                    <!-- Tapa borgoña metálica -->
+                    <rect x="73" y="12" width="34" height="32" rx="4" fill="url(#buchCap)"/>
+                    <rect x="73" y="21" width="34" height="2" fill="#4a1219" opacity="0.6"/>
+                    <circle cx="90" cy="31" r="6" fill="none" stroke="#c97a84" stroke-width="1"/>
+                    <!-- Cuello verde -->
+                    <path d="M77 44 L103 44 L107 62 L73 62 Z" fill="url(#buchGlass)"/>
+                    <rect x="71" y="57" width="38" height="4" rx="2" fill="#3c8231"/>
+                    <!-- Cuerpo achatado característico -->
+                    <rect x="36" y="61" width="108" height="162" rx="34" fill="url(#buchGlass)" stroke="#102b0e" stroke-width="2"/>
+                    <!-- Reflejo de cristal -->
+                    <path d="M52 72 C44 82, 44 195, 52 210" fill="none" stroke="#7bc96f" stroke-width="3" stroke-linecap="round" opacity="0.45"/>
+                    <path d="M128 72 C136 82, 136 195, 128 210" fill="none" stroke="#7bc96f" stroke-width="2" stroke-linecap="round" opacity="0.3"/>
+                    <!-- Remaches laterales -->
+                    <rect x="33" y="134" width="4" height="14" rx="2" fill="#7a2631"/>
+                    <rect x="143" y="134" width="4" height="14" rx="2" fill="#7a2631"/>
+                    <!-- Relieve BUCHANAN'S DeLuxe -->
+                    <text x="90" y="96" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="13.5" fill="#e6cf85" letter-spacing="0.5">BUCHANAN'S</text>
+                    <text x="90" y="110" text-anchor="middle" font-family="Georgia, serif" font-size="10.5" fill="#e6cf85" letter-spacing="1.2">DeLuxe</text>
+                    <!-- Etiqueta crema con borde dorado -->
+                    <rect x="49" y="119" width="82" height="68" rx="4" fill="url(#buchLabel)" stroke="#c5a454" stroke-width="1.5"/>
+                    <!-- Escudo superior -->
+                    <circle cx="90" cy="130" r="4.5" fill="#c5a454"/>
+                    <text x="72" y="132" font-family="Arial, sans-serif" font-size="4.2" fill="#6e5a30" font-weight="bold">ESTD</text>
+        // Sincronizar Tasa BCV en vivo (Modo Manual)
+        function setupExchangeRateInputs() {
+            const desktopInput = document.getElementById('exchangeRateDesktop');
+            const mobileInput = document.getElementById('exchangeRateMobile');
+
+            const handleRateChange = (e) => {
+                const val = parseFloat(e.target.value);
+                if (!isNaN(val) && val > 0) {
+                    exchangeRate = val;
+                    isManualRate = true;
+                    if (e.target === desktopInput && mobileInput) {
+                        mobileInput.value = val.toFixed(2);
+                    } else if (e.target === mobileInput && desktopInput) {
+                        desktopInput.value = val.toFixed(2);
+                    }
+                    updateBCVWidgetUI();
+                    renderProducts();
+                    updateCartUI();
+                }
+            };
+
+            const handleBlurFormat = (e) => {
+                const val = parseFloat(e.target.value);
+                if (!isNaN(val) && val > 0) {
+                    e.target.value = val.toFixed(2);
+                } else {
+                    e.target.value = exchangeRate.toFixed(2);
+                }
+            };
+
+            desktopInput.addEventListener('input', handleRateChange);
+            mobileInput.addEventListener('input', handleRateChange);
+            desktopInput.addEventListener('blur', handleBlurFormat);
+            mobileInput.addEventListener('blur', handleBlurFormat);
+        }
+
+        // Buscador en vivo
+        function setupSearchInput() {
+            const searchInput = document.getElementById('searchInput');
+            const clearBtn = document.getElementById('clearSearchBtn');
+
+            searchInput.addEventListener('input', (e) => {
+                searchQuery = e.target.value.trim().toLowerCase();
+                if (searchQuery.length > 0) {
+                    clearBtn.classList.remove('hidden');
+                } else {
+                    clearBtn.classList.add('hidden');
+                }
+                renderProducts();
+            });
+        }
+
+        function clearSearch() {
+            const searchInput = document.getElementById('searchInput');
+            const clearBtn = document.getElementById('clearSearchBtn');
+            searchInput.value = '';
+            searchQuery = '';
+            clearBtn.classList.add('hidden');
+            renderProducts();
+        }
+
+        // Filtros por categoría
+        function setupFilters() {
+            const buttons = document.querySelectorAll('.filter-btn');
+            buttons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    buttons.forEach(b => {
+                        b.className = 'filter-btn glass-vice hover:border-vice-cyan text-purple-200 border border-vice-pink/30 font-semibold px-3.5 py-2 rounded-xl text-xs uppercase tracking-wider transition-all';
+                    });
+                    btn.className = 'filter-btn active bg-gradient-to-r from-vice-pink to-vice-purple text-white font-bold px-4 py-2 rounded-xl text-xs uppercase tracking-wider shadow-neon-pink transition-all';
+
+                    currentCategory = btn.getAttribute('data-category');
+                    renderProducts();
+                });
+            });
+        }
+
+        // ==========================================
+        // 4. RENDERIZADO DE TARJETAS ESTILO GTA VI
+        // ==========================================
+        function formatBs(usdAmount) {
+            const bs = usdAmount * exchangeRate;
+            return bs.toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        }
+
+        function renderProducts() {
+            const grid = document.getElementById('productsGrid');
+            const filtered = products.filter(p => {
+                const matchesCategory = currentCategory === 'todos' || p.category === currentCategory;
+                const matchesSearch = p.name.toLowerCase().includes(searchQuery) ||
+                                      p.description.toLowerCase().includes(searchQuery) ||
+                                      categoryLabels[p.category].toLowerCase().includes(searchQuery);
+                return matchesCategory && matchesSearch;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full glass-vice border border-vice-pink/30 rounded-2xl p-10 text-center">
+                        <p class="font-display text-2xl text-white uppercase tracking-wider mb-2">No encontramos esa curda</p>
+                        <p class="text-purple-200/70 text-sm mb-4">Prueba buscando otro nombre o selecciona "Todos" en las categorías.</p>
+                        <button onclick="clearSearch()" class="bg-vice-pink text-white font-bold px-5 py-2 rounded-xl text-xs uppercase tracking-wider shadow-neon-pink">
+                            Ver todo el catálogo
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(product => {
+                const savedImg = customImages[product.id];
+                const isBuchanans = Boolean(product.isBuchanans);
+                const useStudioBox = Boolean(savedImg || isBuchanans);
+
+                let visualContent = '';
+                if (savedImg) {
+                    visualContent = `
+                        <div class="w-32 h-36 rounded-2xl studio-showcase border border-vice-cyan/50 p-2 flex items-center justify-center my-2 relative overflow-hidden">
+                            <img src="${savedImg}" alt="${product.name}" class="max-h-full max-w-full object-contain group-hover:scale-105 transition-transform duration-300">
+                        </div>
+                    `;
+                } else if (isBuchanans) {
+                    visualContent = `
+                        <div class="w-32 h-36 rounded-2xl studio-showcase border border-vice-cyan/60 p-1.5 flex items-center justify-center my-2 relative overflow-hidden" title="Buchanan's DeLuxe 12 Years - Pasa el cursor y presiona Ctrl+V o haz clic en Foto para cambiar">
+                            <img src="${product.studioImg}" alt="${product.name}"
+                                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                                class="max-h-full max-w-full object-contain group-hover:scale-105 transition-transform duration-300">
+                            <div style="display:none;" class="items-center justify-center w-full h-full">
+                                ${getBuchanansStudioSVG(false)}
+                            </div>
+                        </div>
+                    `;
+                } else {
+                    visualContent = `
+                        <span class="text-5xl group-hover:scale-115 group-hover:rotate-6 transition-transform duration-300 select-none drop-shadow-[0_10px_15px_rgba(0,0,0,0.85)]">
+                            ${product.emoji}
+                        </span>
+                    `;
+                }
+
+                return `
+                <article onmouseenter="hoveredProductId = ${product.id}"
+                    onmouseleave="if(hoveredProductId === ${product.id}) hoveredProductId = null"
+                    ondragover="handleDragOver(event)"
+                    ondragleave="handleDragLeave(event)"
+                    ondrop="handleDrop(event, ${product.id})"
+                    class="glass-vice border border-vice-pink/30 hover:border-vice-cyan rounded-2xl overflow-hidden flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:shadow-neon-mixed group">
+                    <div>
+                        <!-- Visual Neón del Producto -->
+                        <div class="relative ${useStudioBox ? 'h-44' : 'h-36'} bg-gradient-to-br ${product.glow} flex items-center justify-center border-b border-white/10 overflow-hidden">
+                            <span class="absolute top-3 left-3 z-10 bg-black/80 backdrop-blur-sm border border-vice-cyan/40 text-vice-cyan text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-lg">
+                                ${categoryLabels[product.category]}
+                            </span>
+
+                            <!-- Botón para subir/pegar foto real -->
+                            <label class="absolute top-3 right-3 z-10 cursor-pointer bg-black/80 hover:bg-vice-pink text-white border border-white/20 hover:border-vice-pink text-[10px] font-bold px-2 py-0.5 rounded-md shadow-neon-pink transition-all flex items-center gap-1" title="Subir foto o presionar Ctrl+V sobre esta tarjeta">
+                                <i class="fa-solid fa-camera text-vice-cyan"></i>
+                                <span>Foto</span>
+                                <input type="file" accept="image/*" class="hidden" onchange="handleFileUpload(event, ${product.id})">
+                            </label>
+
+                            ${visualContent}
+                        </div>
+
+                        <!-- Detalles del Producto -->
+                        <div class="p-4">
+                            <h3 class="font-display text-2xl tracking-wide text-white group-hover:text-vice-cyan transition-colors leading-tight mb-1">
+                                ${product.name}
+                            </h3>
+                            <p class="text-purple-200/75 text-xs leading-relaxed">
+                                ${product.description}
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Precios ($ y Tasa BCV) + Botón Añadir al Botín -->
+                    <div class="px-4 pb-4 pt-3 border-t border-white/10 bg-black/35">
+                        <div class="flex items-baseline justify-between mb-3">
+                            <div>
+                                <span class="text-2xl font-black text-white">$${product.price.toFixed(2)}</span>
+                                <span class="text-[11px] font-bold text-vice-cyan block">Bs. ${formatBs(product.price)} <span class="text-[9px] text-purple-300/60">(BCV)</span></span>
+                            </div>
+                            <span class="text-[10px] uppercase tracking-widest text-vice-pink font-extrabold">Disponible</span>
+                        </div>
+
+                        <button onclick="addToCart(${product.id})"
+                            class="w-full bg-gradient-to-r from-vice-cyan to-sky-400 hover:from-vice-pink hover:to-vice-orange text-vice-bg hover:text-white font-gta tracking-wider text-sm uppercase py-2.5 px-4 rounded-xl shadow-neon-cyan hover:shadow-neon-pink transition-all flex items-center justify-center gap-2 active:scale-95">
+                            <i class="fa-solid fa-plus"></i>
+                            <span>Añadir al Botín</span>
+                        </button>
+                    </div>
+                </article>
+            `}).join('');
+        }
+
+        // ==========================================
+        // 5. LÓGICA DEL CARRITO ("EL BOTÍN") & WANTED
+        // ==========================================
+        function updateWantedStars(totalUsd) {
+            const container = document.getElementById('wantedStarsContainer');
+            if (!container) return;
+
+            let activeStars = 1;
+            if (totalUsd >= 80) activeStars = 5;
+            else if (totalUsd >= 50) activeStars = 4;
+            else if (totalUsd >= 25) activeStars = 3;
+            else if (totalUsd >= 10) activeStars = 2;
+
+            let html = '';
+            for (let i = 1; i <= 5; i++) {
+                if (i <= activeStars) {
+                    html += '<i class="fa-solid fa-star text-amber-400 drop-shadow-[0_0_6px_rgba(251,191,36,0.95)]"></i>';
+                } else {
+                    html += '<i class="fa-solid fa-star text-white/25"></i>';
+                }
+            }
+            container.innerHTML = html;
+        }
+
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+
+            const existingItem = cart.find(item => item.id === productId);
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({ ...product, quantity: 1 });
+            }
+
+            updateCartUI();
+            showToast(`+1 ${product.name} añadido al botín`);
+        }
+
+        function updateQuantity(productId, delta) {
+            const index = cart.findIndex(item => item.id === productId);
+            if (index === -1) return;
+
+            cart[index].quantity += delta;
+            if (cart[index].quantity <= 0) {
+                cart.splice(index, 1);
+            }
+            updateCartUI();
+        }
+
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const container = document.getElementById('cartItemsContainer');
+            const badge = document.getElementById('cartBadge');
+            const navTotalUsd = document.getElementById('navTotalUsd');
+            const totalUsdEl = document.getElementById('cartTotalUsd');
+            const totalBsEl = document.getElementById('cartTotalBs');
+            const rateDisplay = document.getElementById('cartRateDisplay');
+            const checkoutBtn = document.getElementById('whatsappCheckoutBtn');
+
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            const totalUsd = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+
+            updateWantedStars(totalUsd);
+
+            badge.textContent = totalItems;
+            navTotalUsd.textContent = `$${totalUsd.toFixed(2)}`;
+            totalUsdEl.textContent = `$${totalUsd.toFixed(2)}`;
+            totalBsEl.textContent = `Bs. ${formatBs(totalUsd)}`;
+            rateDisplay.textContent = `Bs. ${exchangeRate.toFixed(2)} / $1`;
+
+            if (cart.length === 0) {
+                checkoutBtn.disabled = true;
+                container.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center py-12 px-4">
+                        <div class="w-16 h-16 rounded-2xl bg-vice-card border border-vice-pink/40 flex items-center justify-center text-vice-pink text-2xl mb-4 shadow-neon-pink">
+                            <i class="fa-solid fa-martini-glass-empty"></i>
+                        </div>
+                        <p class="font-display text-2xl tracking-wider uppercase text-white mb-1">Tu botín está vacío</p>
+                        <p class="text-purple-200/70 text-xs max-w-xs">Elige tus cervezas, rones, whiskies, sangrías o bebidas del menú para pedir 24/7.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            checkoutBtn.disabled = false;
+            container.innerHTML = cart.map(item => {
+                const savedImg = customImages[item.id];
+                let thumbHtml = item.emoji;
+
+                if (savedImg) {
+                    thumbHtml = `<img src="${savedImg}" alt="${item.name}" class="h-10 w-10 object-contain">`;
+                } else if (item.isBuchanans) {
+                    thumbHtml = `
+                        <img src="${item.studioImg}" alt="${item.name}"
+                            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                            class="h-10 w-10 object-contain">
+                        <div style="display:none;" class="items-center justify-center">${getBuchanansStudioSVG(true)}</div>
+                    `;
+                }
+
+                return `
+                <div class="bg-vice-card border border-vice-pink/30 rounded-2xl p-3.5 flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <div class="w-12 h-12 rounded-xl ${(savedImg || item.isBuchanans) ? 'studio-showcase' : 'bg-vice-bg'} border border-vice-cyan/30 flex items-center justify-center text-2xl shrink-0 overflow-hidden p-1">
+                            ${thumbHtml}
+                        </div>
+                        <div class="min-w-0">
+                            <h4 class="font-display text-lg tracking-wide text-white truncate leading-tight">${item.name}</h4>
+                            <div class="flex items-center gap-2 mt-0.5">
+                                <span class="text-xs text-vice-cyan font-extrabold">$${(item.price * item.quantity).toFixed(2)}</span>
+                                <span class="text-[11px] text-purple-300/60">($${item.price.toFixed(2)} c/u)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-2 shrink-0">
+                        <div class="flex items-center bg-vice-bg border border-vice-cyan/40 rounded-xl">
+                            <button onclick="updateQuantity(${item.id}, -1)" class="w-7 h-7 flex items-center justify-center text-vice-cyan hover:text-white transition-colors">
+                                <i class="fa-solid fa-minus text-xs"></i>
+                            </button>
+                            <span class="w-6 text-center text-xs font-black text-white">${item.quantity}</span>
+                            <button onclick="updateQuantity(${item.id}, 1)" class="w-7 h-7 flex items-center justify-center text-vice-cyan hover:text-white transition-colors">
+                                <i class="fa-solid fa-plus text-xs"></i>
+                            </button>
+                        </div>
+                        <button onclick="removeFromCart(${item.id})" class="text-purple-300/50 hover:text-vice-pink p-1.5 transition-colors" title="Eliminar del botín">
+                            <i class="fa-solid fa-trash-can text-sm"></i>
+                        </button>
+                    </div>
+                </div>
+            `}).join('');
+        }
+
+        function toggleCart(open) {
+            const drawer = document.getElementById('cartDrawer');
+            const overlay = document.getElementById('cartOverlay');
+            if (open) {
+                overlay.classList.remove('hidden');
+                setTimeout(() => drawer.classList.remove('translate-x-full'), 10);
+            } else {
+                drawer.classList.add('translate-x-full');
+                setTimeout(() => overlay.classList.add('hidden'), 300);
+            }
+        }
+
+        // ==========================================
+        // 6. CHECKOUT DIRECTO POR WHATSAPP
+        // ==========================================
+        function checkoutWhatsApp() {
+            if (cart.length === 0) return;
+
+            const zone = document.getElementById('deliveryZone').value;
+            const payment = document.getElementById('paymentMethod').value;
+            const address = document.getElementById('deliveryAddress').value.trim();
+            const totalUsd = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const totalBs = formatBs(totalUsd);
+
+            let message = `🌴🍸 *PEDIDO - TU CURDA EXPRESS 24/7* 🍸🌴\n`;
+            message += `_(24 Horas • Tasa BCV)_\n\n`;
+            message += `*MI BOTÍN:*\n`;
+
+            cart.forEach(item => {
+                message += `▪️ ${item.quantity}x ${item.name} — *$${(item.price * item.quantity).toFixed(2)}*\n`;
+            });
+
+            message += `\n💵 *Total USD:* $${totalUsd.toFixed(2)}`;
+            message += `\n🇻🇪 *Total Bolívares:* Bs. ${totalBs} _(Tasa BCV: ${exchangeRate.toFixed(2)})_`;
+            message += `\n📍 *Zona:* ${zone}`;
+            if (address) {
+                message += `\n🏠 *Dirección/Ref:* ${address}`;
+            }
+            message += `\n💳 *Método de Pago:* ${payment}`;
+            message += `\n\n¡Confírmenme para enviar el pago y cuadrar el delivery! 🚀`;
+
+            const encodedMessage = encodeURIComponent(message);
+            const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodedMessage}`;
+            window.open(whatsappUrl, '_blank');
+        }
+
+        // ==========================================
+        // 7. NOTIFICACIÓN TOAST
+        // ==========================================
+        let toastTimeout;
+        function showToast(text) {
+            const toast = document.getElementById('toastNotification');
+            const toastMsg = document.getElementById('toastMessage');
+
+            toastMsg.textContent = text;
+            toast.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-4');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('opacity-0', 'pointer-events-none', 'translate-y-4');
+            }, 2400);
+        }
+    </script>
+</body>
+</html>
